@@ -11,7 +11,6 @@
         ".agents/skills/declarative-infra",
         ".agents/skills/issues",
         ".agents/skills/prs",
-        ".agents/skills/review",
         ".agents/skills/review-fix",
         ".agents/skills/secrets-and-config",
         ".agents/skills/standards-sync",
@@ -45,6 +44,18 @@
         ".github/actions/app-release",
         "packages/typescript-config",
         "packages/a11y-testing"
+      ]
+    }
+  },
+  "addons": {
+    "pr-preview": {
+      "paths": [
+        ".github/actions/pr-preview-config",
+        ".github/actions/pr-preview-ssh",
+        ".github/pr-preview-buildkit",
+        ".github/pr-preview-smoke",
+        ".github/workflows/pr-preview-build.yml",
+        ".github/workflows/pr-preview-deploy.yml"
       ]
     }
   }
