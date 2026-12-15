@@ -1,6 +1,6 @@
 {
   "upstream": "github:davidvornholt/standards",
-  "sha": "ac9b08269faa48c889132ac5000822e020ce8079",
+  "sha": "b8fe1c2ecb457a0b628a658049ccee7fdebc12bf",
   "files": {
     ".agents/skills/ci-pipelines/SKILL.md": "95878b65ca4c1839afa992427490b7e2367f26e3f9cd5d0077e0523cd536d432",
     ".agents/skills/declarative-infra/agents/openai.yaml": "7732c5756d4d9dc276ed218b94a09b7c952cab3ef8a3d2a1b62fd1c0e4da2d6e",
@@ -13,7 +13,7 @@
     ".agents/skills/issues/SKILL.md": "1cb4ec0e6e7ec49530508b9108f1d4cae33fc8ba74fc6b090068924b5fd7a0e4",
     ".agents/skills/prs/SKILL.md": "54bcc92771005eb7526cb761941df7642222e357fa9f90ad62f62837d2bac815",
     ".agents/skills/review-fix/review.md": "e43353260aeb5af8cdf652021609760179a4556d55ae228ddc6032b0caee0d03",
-    ".agents/skills/review-fix/SKILL.md": "43e4474df028c743fd11b4cc66fa7b95b2965b6ee64c9e06f9e544f8c8904e6f",
+    ".agents/skills/review-fix/SKILL.md": "542c995afcee6a263250f8dc141dd86dd0015393130dac306f3bbaf48bcbfe32",
     ".agents/skills/secrets-and-config/SKILL.md": "5254135480920d03e410ac2b52fedfa2674e25f09ca2eb1a4e3d482250b8533c",
     ".agents/skills/standards-sync/agents/openai.yaml": "34a2d5f7474f257663e98a98999106e7d215c51619ce1467eb9f10a5a8e082bd",
     ".agents/skills/standards-sync/references/github.md": "57c3c565403d7bcbf6cfe2d5a3b509689e38da09014ae89d047db7545bb958f0",
@@ -22,10 +22,10 @@
     ".claude/skills": "46e7c0c6e8f3bd5ac2cb8978db058041d60b9034ba2a60c7268777a1438ff117",
     ".github/actions/sops-secret/action.yml": "c7eaf24946b47f3c5185bc9635739419754423a4d2662c8574197d0888daef7c",
     ".github/settings.json": "2863bfd705fbe5d0a97dd85552cfbe6fe5d3e06cea4d38d29b8830e044b72841",
-    ".github/workflows/standards-auto-merge.yml": "62d26e4a2df34fbb530d849fd9028f7280a64c2193712d84f677438447392af1",
-    ".github/workflows/standards-sync.yml": "9753204b00b2465e882e6153f3d450c9cfbf125e7b14c599e9f52f8effea97c1",
-    ".github/workflows/standards.yml": "e131f30779e1092a48cdf1ee60eea380dd0d243e38f78dcda3c187bdd46a30c4",
+    ".github/workflows/standards-auto-merge.yml": "ae041a9fa650a23db4a429141c72de904767f6b55707b752a940ffc83b25ce9e",
+    ".github/workflows/standards-sync.yml": "1bcbfea43ba33493c171a5b82b6f1b63fbfbcfabc911dedfb831ab7834590c56",
+    ".github/workflows/standards.yml": "19fd46f93db9541fe8fa58477e6c4f834a45be49126598d8cbbee59a54df869d",
     "AGENTS.md": "7f355cb330a8ca814df59ac6b5264a0cdebf688056b1481340d9ec3258748671",
-    "sync-standards.json": "f8653ac78f48b2552afaf1126c8f748d9de7152b28226c6649f671abb47d7f46"
+    "sync-standards.json": "7a59730e0e93dc0af1db5704781bb5cfe9f4fed2489cdd2f578ed26101bff2cc"
   }
 }
