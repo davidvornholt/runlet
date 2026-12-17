@@ -44,7 +44,7 @@ Follow these steps to move a workflow job from GitHub-hosted runners such as `ub
    - Store the app private key and webhook secret outside git and outside the Nix store, then reference those files from the Runlet configuration.
    - Add the repository to Runlet configuration with the exact id `github:<owner>/<repo>`, for example `github:octo-org/octo-repo`.
 
-2. Start the orchestrator and confirm that the configuration is valid.
+2. Validate the configuration before starting the orchestrator. Runlet rejects unknown keys directly under `[runtime]`.
 
    ```bash
    runlet --config /etc/runlet/config.toml validate-config

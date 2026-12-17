@@ -135,6 +135,19 @@ fn rejects_unknown_runtime_profile_options() {
 }
 
 #[test]
+fn rejects_unknown_runtime_options() {
+    let error = toml::from_str::<Config>(
+        r#"
+                [runtime]
+                default_disk = "20G"
+            "#,
+    )
+    .expect_err("unknown runtime option should be rejected");
+
+    assert!(error.to_string().contains("unknown field `default_disk`"));
+}
+
+#[test]
 fn rejects_unknown_public_pull_request_options() {
     let error = toml::from_str::<Config>(
         r#"
