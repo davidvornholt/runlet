@@ -29,10 +29,6 @@ pub enum ConfigError {
     InvalidCpu,
     #[error("runtime.default_memory must not be empty")]
     InvalidMemory,
-    #[error(
-        "{field} is not supported: rootless Podman can't limit a container's disk use; put the Podman storage roots on size-limited filesystems instead"
-    )]
-    UnsupportedDiskLimit { field: String },
     #[error("runtime.default_timeout must not be empty")]
     InvalidTimeout,
     #[error("runtime.runner_image must not be empty")]
@@ -122,11 +118,6 @@ impl Config {
         if self.runtime.default_memory.is_empty() {
             return Err(ConfigError::InvalidMemory);
         }
-        if self.runtime.default_disk.is_some() {
-            return Err(ConfigError::UnsupportedDiskLimit {
-                field: "runtime.default_disk".to_string(),
-            });
-        }
         if self.runtime.default_timeout.is_empty() {
             return Err(ConfigError::InvalidTimeout);
         }
@@ -205,11 +196,6 @@ fn validate_profile(
                 field: "cpu",
             });
         }
-    }
-    if profile.disk.is_some() {
-        return Err(ConfigError::UnsupportedDiskLimit {
-            field: format!("runtime.{profile_name}.disk"),
-        });
     }
     if let Some(value) = profile.pids_limit {
         if value == 0 {

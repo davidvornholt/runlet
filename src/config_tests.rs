@@ -122,27 +122,27 @@ fn rejects_invalid_duration_values() {
 }
 
 #[test]
-fn rejects_removed_untrusted_isolation_options() {
+fn rejects_unknown_runtime_profile_options() {
     let error = toml::from_str::<Config>(
         r#"
                 [runtime.untrusted]
                 read_only = false
             "#,
     )
-    .expect_err("removed isolation option should be rejected");
+    .expect_err("unknown runtime profile option should be rejected");
 
     assert!(error.to_string().contains("unknown field `read_only`"));
 }
 
 #[test]
-fn rejects_removed_public_pull_request_options() {
+fn rejects_unknown_public_pull_request_options() {
     let error = toml::from_str::<Config>(
         r#"
                 [repositories."github:org/project".public_pull_requests]
                 secrets = true
             "#,
     )
-    .expect_err("removed public pull request option should be rejected");
+    .expect_err("unknown public pull request option should be rejected");
 
     assert!(error.to_string().contains("unknown field `secrets`"));
 }
@@ -204,38 +204,6 @@ fn rejects_invalid_resource_and_profile_values() {
             field: "seccomp_profile"
         }
     ));
-}
-
-#[test]
-fn rejects_disk_limits_rootless_podman_cannot_enforce() {
-    let parsed: Config = toml::from_str(
-        r#"
-                [runtime]
-                default_disk = "20G"
-
-                [runtime.untrusted]
-                disk = "10G"
-            "#,
-    )
-    .expect("disk options should parse so validation can explain them");
-    assert_eq!(parsed.runtime.default_disk.as_deref(), Some("20G"));
-    assert_eq!(parsed.runtime.untrusted.disk.as_deref(), Some("10G"));
-
-    let mut config = valid_config();
-    config.runtime.default_disk = Some("20G".to_string());
-    let error = config.validate().unwrap_err();
-    assert!(error
-        .to_string()
-        .starts_with("runtime.default_disk is not supported"));
-
-    config = valid_config();
-    config.runtime.untrusted.disk = Some("10G".to_string());
-    let error = config.validate().unwrap_err();
-    assert!(matches!(
-        &error,
-        ConfigError::UnsupportedDiskLimit { field } if field == "runtime.untrusted.disk"
-    ));
-    assert!(error.to_string().contains("size-limited filesystems"));
 }
 
 #[test]

@@ -13,8 +13,6 @@ pub struct RuntimeConfig {
     pub max_concurrent_jobs: u32,
     pub default_cpu: u32,
     pub default_memory: String,
-    /// Rejected by validation: rootless Podman can't limit a container's disk use.
-    pub default_disk: Option<String>,
     pub default_timeout: String,
     pub runner_image: String,
     pub jobs_dir: PathBuf,
@@ -41,7 +39,6 @@ impl Default for RuntimeConfig {
             max_concurrent_jobs: 4,
             default_cpu: 2,
             default_memory: "4G".to_string(),
-            default_disk: None,
             default_timeout: "20m".to_string(),
             runner_image: String::new(),
             jobs_dir: PathBuf::from("/var/lib/runlet/jobs"),
@@ -127,8 +124,6 @@ pub struct RuntimeProfileConfig {
     pub max_concurrent_jobs: u32,
     pub cpu: Option<u32>,
     pub memory: Option<String>,
-    /// Rejected by validation: rootless Podman can't limit a container's disk use.
-    pub disk: Option<String>,
     pub timeout: Option<String>,
     pub pids_limit: Option<u32>,
     pub ulimit_nofile: Option<String>,
@@ -149,7 +144,6 @@ impl RuntimeProfileConfig {
             max_concurrent_jobs: 4,
             cpu: None,
             memory: None,
-            disk: None,
             timeout: None,
             pids_limit: Some(2048),
             ulimit_nofile: Some("4096:4096".to_string()),
@@ -170,7 +164,6 @@ impl RuntimeProfileConfig {
             max_concurrent_jobs: 1,
             cpu: Some(1),
             memory: Some("2G".to_string()),
-            disk: None,
             timeout: Some("15m".to_string()),
             pids_limit: Some(256),
             ulimit_nofile: Some("1024:1024".to_string()),
@@ -200,7 +193,6 @@ struct RuntimeProfileConfigPatch {
     max_concurrent_jobs: Option<u32>,
     cpu: Option<u32>,
     memory: Option<String>,
-    disk: Option<String>,
     timeout: Option<String>,
     pids_limit: Option<u32>,
     ulimit_nofile: Option<String>,
@@ -225,9 +217,6 @@ impl RuntimeProfileConfigPatch {
         }
         if let Some(value) = self.memory {
             profile.memory = Some(value);
-        }
-        if let Some(value) = self.disk {
-            profile.disk = Some(value);
         }
         if let Some(value) = self.timeout {
             profile.timeout = Some(value);
