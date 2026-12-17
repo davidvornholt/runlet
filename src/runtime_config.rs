@@ -7,7 +7,7 @@ pub const UNTRUSTED_TMPFS: &[&str] = &[
 ];
 
 #[derive(Debug, Clone, Deserialize, PartialEq, Eq)]
-#[serde(default)]
+#[serde(default, deny_unknown_fields)]
 pub struct RuntimeConfig {
     pub backend: RuntimeBackend,
     pub max_concurrent_jobs: u32,
