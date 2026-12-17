@@ -93,7 +93,7 @@ Follow these steps to move a workflow job from GitHub-hosted runners such as `ub
 
    Available capability labels are `runlet-secrets`, `runlet-registry-push`, `runlet-deploy`, and `runlet-privileged`.
 
-6. Commit the workflow change and push it to a trusted branch, or open a pull request from a fork. In GitHub, the job should queue for a self-hosted runner. Runlet receives the `workflow_job` event, verifies the job's trust class from its workflow run, creates a fresh registration token, starts one runner container for the job, and removes the runner when the job finishes. See [Job trust classes](#job-trust-classes) for which events run as trusted jobs.
+6. Commit the workflow change and push it to a trusted branch, or open a pull request from a fork. In GitHub, the job should queue for a self-hosted runner. See [How Runlet runs a job](#how-runlet-runs-a-job) and [Job trust classes](#job-trust-classes).
 
 7. If the job stays queued, check these common causes:
    - The job is missing the `runlet` label.
@@ -149,7 +149,6 @@ GitHub gives a queued job to any idle runner whose labels match, not to the runn
 
       users.enable = true;
 
-      # Keep this at 1 for public pull request jobs on shared production hosts.
       untrusted.maxConcurrentJobs = 1;
       untrusted.pidsLimit = 256;
       untrusted.ulimitNofile = "1024:1024";
