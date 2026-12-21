@@ -1,13 +1,13 @@
 {
   "upstream": "github:davidvornholt/standards",
-  "sha": "b8fe1c2ecb457a0b628a658049ccee7fdebc12bf",
+  "sha": "5c69e0bca6603f03ad0fd4b297c419977ae22c04",
   "files": {
     ".agents/skills/ci-pipelines/SKILL.md": "95878b65ca4c1839afa992427490b7e2367f26e3f9cd5d0077e0523cd536d432",
     ".agents/skills/declarative-infra/agents/openai.yaml": "7732c5756d4d9dc276ed218b94a09b7c952cab3ef8a3d2a1b62fd1c0e4da2d6e",
     ".agents/skills/declarative-infra/references/app-release.md": "92cc9830dffbcf7275af80905771a3743782146edab7a52d3ccf4d3e91ac29f8",
     ".agents/skills/declarative-infra/references/bootstrap.md": "91b141292cd72db4d8c04f1b1b5bc2658447c1efd8ddca80c67419c27791f8f8",
-    ".agents/skills/declarative-infra/references/pr-previews.md": "24b2a22c76be9faea1b4104caf9324fa48af93d35b95ddd57425ee1930f69801",
-    ".agents/skills/declarative-infra/references/secrets.md": "90e9c90eb9ec47c63987a82b0fdd3cd7f2164d01bad88f647441985555595f4c",
+    ".agents/skills/declarative-infra/references/pr-previews.md": "013ce1ae33d71edee2ffbbf5782bc82270d343be5df22919e1ca4a2ef213715e",
+    ".agents/skills/declarative-infra/references/secrets.md": "a0aaf2cf197e758b6df40ea579609074e29513e6920c9b0afda5243eb6e6f668",
     ".agents/skills/declarative-infra/references/vendor-images.md": "3e4b649c76e2950b640b6b680f73597ca770937c6c708251329c64b7030e309a",
     ".agents/skills/declarative-infra/SKILL.md": "fc586e2856dd278652d69f53833aff5c41f7af38c8490b4dfe2a9d8247d0bbb5",
     ".agents/skills/issues/SKILL.md": "1cb4ec0e6e7ec49530508b9108f1d4cae33fc8ba74fc6b090068924b5fd7a0e4",
@@ -16,16 +16,16 @@
     ".agents/skills/review-fix/SKILL.md": "542c995afcee6a263250f8dc141dd86dd0015393130dac306f3bbaf48bcbfe32",
     ".agents/skills/secrets-and-config/SKILL.md": "5254135480920d03e410ac2b52fedfa2674e25f09ca2eb1a4e3d482250b8533c",
     ".agents/skills/standards-sync/agents/openai.yaml": "34a2d5f7474f257663e98a98999106e7d215c51619ce1467eb9f10a5a8e082bd",
-    ".agents/skills/standards-sync/references/github.md": "57c3c565403d7bcbf6cfe2d5a3b509689e38da09014ae89d047db7545bb958f0",
+    ".agents/skills/standards-sync/references/github.md": "d94e8828ccd239116d287ae26c94af97665c34cf2f480928ffc446d9ef3faec4",
     ".agents/skills/standards-sync/scripts/standards.sh": "25e42a01e05c2a1fe744385992f469b95c09636493d2e3d3e4f2340ed3377427",
-    ".agents/skills/standards-sync/SKILL.md": "2f9fc2cafb29209433d2274a69791a09aa4d5c2155945560f5d17cb7098a85df",
+    ".agents/skills/standards-sync/SKILL.md": "67d6f9fd2f5370b8596115273bed78a770876457f41514738054161ade1b6e38",
     ".claude/skills": "46e7c0c6e8f3bd5ac2cb8978db058041d60b9034ba2a60c7268777a1438ff117",
     ".github/actions/sops-secret/action.yml": "c7eaf24946b47f3c5185bc9635739419754423a4d2662c8574197d0888daef7c",
     ".github/settings.json": "2863bfd705fbe5d0a97dd85552cfbe6fe5d3e06cea4d38d29b8830e044b72841",
     ".github/workflows/standards-auto-merge.yml": "ae041a9fa650a23db4a429141c72de904767f6b55707b752a940ffc83b25ce9e",
-    ".github/workflows/standards-sync.yml": "1bcbfea43ba33493c171a5b82b6f1b63fbfbcfabc911dedfb831ab7834590c56",
-    ".github/workflows/standards.yml": "19fd46f93db9541fe8fa58477e6c4f834a45be49126598d8cbbee59a54df869d",
-    "AGENTS.md": "7f355cb330a8ca814df59ac6b5264a0cdebf688056b1481340d9ec3258748671",
+    ".github/workflows/standards-sync.yml": "21a4eb360f282bb8121269e9a4c0af45362a9a8051aac9ab284b7271b714bda7",
+    ".github/workflows/standards.yml": "14543c26762eaf2b3a7729e0097b4a074c6abf4248e9b991e76b859f0c4b4348",
+    "AGENTS.md": "a4c7850b08d970c9eed65e6a0f2f7706f221862c2dff88562fe35bbbd95d7a2c",
     "sync-standards.json": "7a59730e0e93dc0af1db5704781bb5cfe9f4fed2489cdd2f578ed26101bff2cc"
   }
 }
