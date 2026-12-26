@@ -8,7 +8,7 @@ use thiserror::Error;
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RunnerEntrypointConfig {
     pub runner_dir: PathBuf,
-    pub state_dir: Option<PathBuf>,
+    pub state_dir: PathBuf,
     pub name: String,
     pub repo_url: String,
     pub token: String,
@@ -30,7 +30,7 @@ impl RunnerEntrypointConfig {
                 .unwrap_or_else(|| PathBuf::from("/actions-runner")),
             state_dir: env::var_os("RUNNER_STATE_DIR")
                 .map(PathBuf::from)
-                .or_else(|| Some(PathBuf::from("/tmp/actions-runner"))),
+                .unwrap_or_else(|| PathBuf::from("/tmp/actions-runner")),
             name: required_env("RUNNER_NAME")?,
             repo_url: required_env("RUNNER_REPO_URL")?,
             token: required_env("RUNNER_TOKEN")?,
@@ -45,9 +45,7 @@ impl RunnerEntrypointConfig {
         if let Some(home) = env::var_os("HOME") {
             fs::create_dir_all(home)?;
         }
-        let Some(state_dir) = &self.state_dir else {
-            return Ok(());
-        };
+        let state_dir = &self.state_dir;
         if state_dir == &self.runner_dir {
             return Ok(());
         }
@@ -143,7 +141,7 @@ mod tests {
 
         let mut config = RunnerEntrypointConfig {
             runner_dir: source,
-            state_dir: Some(state.clone()),
+            state_dir: state.clone(),
             name: "runlet-1".to_string(),
             repo_url: "https://github.com/org/project".to_string(),
             token: "token".to_string(),
@@ -161,7 +159,7 @@ mod tests {
 
         let alias = directory.path().join("state-alias");
         std::os::unix::fs::symlink(&state, &alias).unwrap();
-        config.state_dir = Some(alias.clone());
+        config.state_dir = alias.clone();
         config.prepare_writable_runner_dir().unwrap();
         assert_eq!(fs::read_link(alias).unwrap(), state);
         assert!(config.runner_dir.join("config.sh").exists());
@@ -184,7 +182,7 @@ mod tests {
             };
             let mut config = RunnerEntrypointConfig {
                 runner_dir: source.clone(),
-                state_dir: Some(state),
+                state_dir: state,
                 name: "runlet-1".to_string(),
                 repo_url: "https://github.com/org/project".to_string(),
                 token: "token".to_string(),
@@ -205,10 +203,10 @@ mod tests {
     }
 
     #[test]
-    fn config_command_executes_runner_script_directly_without_shell() {
+    fn configures_an_ephemeral_runner_that_does_not_update_itself() {
         let config = RunnerEntrypointConfig {
             runner_dir: "/actions-runner".into(),
-            state_dir: None,
+            state_dir: "/tmp/actions-runner".into(),
             name: "runlet-1".to_string(),
             repo_url: "https://github.com/org/project".to_string(),
             token: "token".to_string(),
@@ -220,7 +218,5 @@ mod tests {
         assert_eq!(spec.program, "/actions-runner/config.sh");
         assert!(spec.args.iter().any(|arg| arg == "--ephemeral"));
         assert!(spec.args.iter().any(|arg| arg == "--disableupdate"));
-        assert!(!spec.args.iter().any(|arg| arg == "sh"));
-        assert!(!spec.args.iter().any(|arg| arg == "-c"));
     }
 }

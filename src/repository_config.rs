@@ -39,13 +39,10 @@ impl Default for PublicPullRequestConfig {
     }
 }
 
-#[derive(Debug, Clone, Deserialize, PartialEq, Eq)]
-#[serde(rename_all = "kebab-case")]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum NetworkPolicy {
     Strict,
-    Restricted,
     Normal,
-    Offline,
 }
 
 #[derive(Debug, Clone, Deserialize, PartialEq, Eq, Default)]

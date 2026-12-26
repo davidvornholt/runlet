@@ -1,5 +1,5 @@
 use std::ffi::OsString;
-use std::process::{Command, ExitStatus};
+use std::process::Command;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ProcessSpec {
@@ -13,8 +13,4 @@ impl ProcessSpec {
         command.args(&self.args);
         command
     }
-}
-
-pub fn run(mut command: Command) -> std::io::Result<ExitStatus> {
-    command.status()
 }

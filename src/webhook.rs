@@ -7,8 +7,6 @@ type HmacSha256 = Hmac<Sha256>;
 
 #[derive(Debug, Error, PartialEq, Eq)]
 pub enum WebhookError {
-    #[error("missing X-Hub-Signature-256 header")]
-    MissingSignature,
     #[error("webhook signature is invalid")]
     InvalidSignature,
     #[error("unsupported event {0}")]

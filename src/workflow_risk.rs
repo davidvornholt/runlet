@@ -11,7 +11,6 @@ pub fn workflow_risk_decision(
     config: &WorkflowRiskConfig,
     changed_files: &[String],
     approved: bool,
-    _runlet_labeled: bool,
 ) -> WorkflowRiskDecision {
     let matching_file = changed_files
         .iter()
@@ -111,18 +110,18 @@ mod tests {
             let files = vec![path.to_string()];
             assert!(
                 matches!(
-                    workflow_risk_decision(&config, &files, false, true),
+                    workflow_risk_decision(&config, &files, false),
                     WorkflowRiskDecision::Deny { .. }
                 ),
                 "high-risk path {path} must be denied"
             );
             config.require_approval_for_workflow_changes = true;
             assert!(matches!(
-                workflow_risk_decision(&config, &files, false, true),
+                workflow_risk_decision(&config, &files, false),
                 WorkflowRiskDecision::RequireApproval { .. }
             ));
             assert_eq!(
-                workflow_risk_decision(&config, &files, true, true),
+                workflow_risk_decision(&config, &files, true),
                 WorkflowRiskDecision::Allow
             );
             config.require_approval_for_workflow_changes = false;
@@ -130,42 +129,5 @@ mod tests {
         for path in ["tools/build.sh.txt", "src/lib.rs", "tools/circle/config"] {
             assert!(!is_high_risk_path(&config, path), "unrelated path {path}");
         }
-    }
-
-    #[test]
-    fn denies_or_holds_high_risk_pull_request_changes() {
-        let config = WorkflowRiskConfig::default();
-        assert!(matches!(
-            workflow_risk_decision(
-                &config,
-                &[".github/workflows/ci.yml".to_string()],
-                false,
-                true,
-            ),
-            WorkflowRiskDecision::Deny { .. }
-        ));
-
-        let config = WorkflowRiskConfig {
-            require_approval_for_workflow_changes: true,
-            ..WorkflowRiskConfig::default()
-        };
-        assert!(matches!(
-            workflow_risk_decision(
-                &config,
-                &[".github/workflows/ci.yml".to_string()],
-                false,
-                true,
-            ),
-            WorkflowRiskDecision::RequireApproval { .. }
-        ));
-        assert_eq!(
-            workflow_risk_decision(
-                &config,
-                &[".github/workflows/ci.yml".to_string()],
-                true,
-                true,
-            ),
-            WorkflowRiskDecision::Allow
-        );
     }
 }

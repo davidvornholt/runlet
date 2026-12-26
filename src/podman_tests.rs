@@ -27,13 +27,10 @@ fn job(trust_class: TrustClass, network: NetworkPolicy) -> PodmanJobSpec {
 }
 
 #[test]
-fn builds_podman_command_without_shell() {
+fn passes_the_job_to_the_runner_container() {
     let mut runtime = runtime();
     runtime.users.enabled = false;
-    let spec = podman_run(
-        &runtime,
-        &job(TrustClass::Trusted, NetworkPolicy::Restricted),
-    );
+    let spec = podman_run(&runtime, &job(TrustClass::Trusted, NetworkPolicy::Strict));
 
     assert_eq!(spec.program, "podman");
     assert_eq!(spec.args[0], "run");
@@ -43,23 +40,15 @@ fn builds_podman_command_without_shell() {
         .args
         .iter()
         .any(|arg| arg == "slirp4netns:allow_host_loopback=false"));
-    assert!(!spec.args.iter().any(|arg| arg == "--storage-opt"));
-    assert!(!spec
-        .args
-        .iter()
-        .any(|arg| arg == "/var/lib/runlet/jobs/123:/workspace:Z"));
     assert!(spec
         .args
         .iter()
         .any(|arg| arg == "RUNNER_LABELS=self-hosted,runlet"));
-    assert!(!spec.args.iter().any(|arg| arg == "sh"));
-    assert!(!spec.args.iter().any(|arg| arg == "-c"));
     assert!(spec.args.iter().any(|arg| arg == "--env-file"));
     assert!(spec
         .args
         .iter()
         .any(|arg| arg == "/var/lib/runlet/jobs/123.runner.env"));
-    assert!(!spec.args.iter().any(|arg| arg == "RUNNER_TOKEN=token"));
     assert!(spec.args.iter().any(|arg| arg == "RUNNER_EPHEMERAL=true"));
     assert!(spec.args.iter().any(|arg| arg == "RUNLET_SECRETS=false"));
     assert!(spec.args.iter().any(

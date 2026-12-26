@@ -2,7 +2,6 @@ use crate::github::RepositoryId;
 use crate::orchestrator::{Orchestrator, OrchestratorError};
 use crate::orchestrator_files::runner_token_env_path;
 use crate::podman::{podman_remove_container, podman_scoped_prune, PodmanPruneResource};
-use crate::process::run;
 use crate::runner_binding::{prune_allowed_runs, ALLOWED_RUN_MAX_AGE};
 use crate::state::{JobStatus, Store};
 use std::fs;
@@ -40,7 +39,7 @@ impl Orchestrator {
             for resource in self.scoped_prune_resources() {
                 for user in self.cleanup_users() {
                     let command = podman_scoped_prune(user, resource);
-                    match run(command.command()) {
+                    match command.command().status() {
                         Ok(status) if status.success() => {}
                         Ok(status) => {
                             tracing::warn!(%status, "scoped Podman prune failed");
@@ -100,7 +99,7 @@ impl Orchestrator {
         let mut cleanup_error = None;
         for user in self.cleanup_users() {
             let remove_container = podman_remove_container(user, job_id);
-            match run(remove_container.command()) {
+            match remove_container.command().status() {
                 Ok(status) if status.success() => {}
                 Ok(status) => {
                     tracing::warn!(%status, %job_id, "failed to remove container");

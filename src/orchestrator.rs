@@ -150,7 +150,6 @@ impl Orchestrator {
             }
         };
 
-        let runlet_labeled = is_runlet_labeled(&request.labels);
         validate_capability_labels(&policy, &request.labels)?;
         let pull_request_numbers = pull_request_check
             .pull_request_numbers()
@@ -221,12 +220,8 @@ impl Orchestrator {
                     };
                     changed_files.extend(files);
                 }
-                let mut decision = workflow_risk_decision(
-                    &repository_config.workflow_risk,
-                    &changed_files,
-                    false,
-                    runlet_labeled,
-                );
+                let mut decision =
+                    workflow_risk_decision(&repository_config.workflow_risk, &changed_files, false);
                 if matches!(decision, WorkflowRiskDecision::RequireApproval { .. }) {
                     let mut approved = false;
                     for pull_request_number in &pull_request_numbers {
@@ -247,7 +242,6 @@ impl Orchestrator {
                         &repository_config.workflow_risk,
                         &changed_files,
                         approved,
-                        runlet_labeled,
                     );
                 }
                 match decision {

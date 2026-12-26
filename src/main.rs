@@ -3,7 +3,6 @@ use clap::{Parser, Subcommand, ValueEnum};
 use runlet::builder::{build_image, push_image, ImageBuildRequest, ImageBuilder};
 use runlet::config::Config;
 use runlet::orchestrator::Orchestrator;
-use runlet::process::run;
 use runlet::state::Store;
 use std::path::PathBuf;
 
@@ -113,14 +112,20 @@ fn build_image_command(
         push,
     };
     let build = build_image(&request).context("image build request is invalid")?;
-    let status = run(build.command()).context("failed to run image builder")?;
+    let status = build
+        .command()
+        .status()
+        .context("failed to run image builder")?;
     anyhow::ensure!(status.success(), "image builder exited with {status}");
 
     if let Some(destination) = &request.push {
         if request.builder != ImageBuilder::BuildKit {
             let push =
                 push_image(&request.tag, destination).context("image push request is invalid")?;
-            let status = run(push.command()).context("failed to run image push")?;
+            let status = push
+                .command()
+                .status()
+                .context("failed to run image push")?;
             anyhow::ensure!(status.success(), "image push exited with {status}");
         }
     }
