@@ -4,7 +4,6 @@ mod process;
 mod runner_entrypoint;
 
 use anyhow::Context;
-use process::run;
 use runner_entrypoint::RunnerEntrypointConfig;
 use std::env;
 use std::os::unix::process::CommandExt;
@@ -17,7 +16,10 @@ fn main() -> anyhow::Result<()> {
     env::remove_var("RUNNER_TOKEN");
 
     let configure = config.configure_command();
-    let status = run(configure.command()).context("failed to configure GitHub Actions runner")?;
+    let status = configure
+        .command()
+        .status()
+        .context("failed to configure GitHub Actions runner")?;
     anyhow::ensure!(
         status.success(),
         "runner configuration exited with {status}"

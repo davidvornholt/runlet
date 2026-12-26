@@ -16,15 +16,9 @@ pub struct RuntimeConfig {
     pub default_timeout: String,
     pub runner_image: String,
     pub jobs_dir: PathBuf,
-    #[serde(
-        default = "default_trusted_profile",
-        deserialize_with = "deserialize_trusted_profile"
-    )]
+    #[serde(deserialize_with = "deserialize_trusted_profile")]
     pub trusted: RuntimeProfileConfig,
-    #[serde(
-        default = "default_untrusted_profile",
-        deserialize_with = "deserialize_untrusted_profile"
-    )]
+    #[serde(deserialize_with = "deserialize_untrusted_profile")]
     pub untrusted: RuntimeProfileConfig,
     pub users: ExecutionUsersConfig,
     pub network: NetworkControlsConfig,
@@ -50,14 +44,6 @@ impl Default for RuntimeConfig {
             cleanup: CleanupConfig::default(),
         }
     }
-}
-
-fn default_trusted_profile() -> RuntimeProfileConfig {
-    RuntimeProfileConfig::trusted_default()
-}
-
-fn default_untrusted_profile() -> RuntimeProfileConfig {
-    RuntimeProfileConfig::untrusted_default()
 }
 
 fn deserialize_trusted_profile<'de, D>(deserializer: D) -> Result<RuntimeProfileConfig, D::Error>
@@ -105,8 +91,7 @@ impl RuntimeConfig {
     }
 }
 
-#[derive(Debug, Clone, Copy, Deserialize, PartialEq, Eq)]
-#[serde(rename_all = "kebab-case")]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TrustClass {
     Trusted,
     Untrusted,
@@ -118,8 +103,7 @@ pub enum RuntimeBackend {
     PodmanRootless,
 }
 
-#[derive(Debug, Clone, Deserialize, PartialEq, Eq)]
-#[serde(default)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RuntimeProfileConfig {
     pub max_concurrent_jobs: u32,
     pub cpu: Option<u32>,
@@ -177,12 +161,6 @@ impl RuntimeProfileConfig {
             log_driver: Some("k8s-file".to_string()),
             log_size_max: Some("10m".to_string()),
         }
-    }
-}
-
-impl Default for RuntimeProfileConfig {
-    fn default() -> Self {
-        Self::trusted_default()
     }
 }
 

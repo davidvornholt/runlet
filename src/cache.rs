@@ -22,7 +22,6 @@ pub enum CacheError {
 pub struct CacheMount {
     pub namespace: String,
     pub path: PathBuf,
-    pub writable: bool,
 }
 
 pub fn namespace_for_repository(repository: &str) -> String {
@@ -43,7 +42,6 @@ pub fn namespace_for_repository(repository: &str) -> String {
 pub fn prepare_cache_mount(
     config: &CacheConfig,
     repository: &str,
-    cache_write: bool,
 ) -> Result<Option<CacheMount>, CacheError> {
     if !config.enable {
         return Ok(None);
@@ -75,11 +73,7 @@ pub fn prepare_cache_mount(
     // write here through the "other" bits. The private cache root keeps
     // other host users out.
     fs::set_permissions(&path, fs::Permissions::from_mode(0o777)).map_err(create_error)?;
-    Ok(Some(CacheMount {
-        namespace,
-        path,
-        writable: cache_write,
-    }))
+    Ok(Some(CacheMount { namespace, path }))
 }
 
 #[cfg(test)]
@@ -109,7 +103,7 @@ mod tests {
         let directory = tempfile::tempdir().expect("tempdir should be created");
         let config = cache_config(directory.path().join("cache"));
 
-        let mount = prepare_cache_mount(&config, "github:org/project", false)
+        let mount = prepare_cache_mount(&config, "github:org/project")
             .expect("cache mount should be prepared")
             .expect("cache should be enabled");
 
@@ -129,7 +123,7 @@ mod tests {
         fs::set_permissions(directory.path(), fs::Permissions::from_mode(0o755)).unwrap();
         let config = cache_config(directory.path().to_path_buf());
 
-        let error = prepare_cache_mount(&config, "github:org/project", true)
+        let error = prepare_cache_mount(&config, "github:org/project")
             .expect_err("a cache root other users can enter must be refused");
 
         assert!(matches!(

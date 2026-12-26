@@ -63,11 +63,7 @@ impl Orchestrator {
             abort_claimed_job(store, job_id, workspace)?;
             return Err(error.into());
         }
-        let cache_mount = match prepare_cache_mount(
-            &self.config.cache,
-            &request.repository,
-            policy.cache_write,
-        ) {
+        let cache_mount = match prepare_cache_mount(&self.config.cache, &request.repository) {
             Ok(mount) => mount,
             Err(error) => {
                 abort_claimed_job(store, job_id, workspace)?;

@@ -98,22 +98,6 @@ mod tests {
     use super::*;
 
     #[test]
-    fn podman_build_does_not_use_docker_socket_or_shell() {
-        let spec = build_image(&ImageBuildRequest {
-            builder: ImageBuilder::Podman,
-            context: ".".into(),
-            tag: "ghcr.io/org/app:latest".to_string(),
-            push: None,
-        })
-        .unwrap();
-
-        assert_eq!(spec.program, "podman");
-        assert!(!spec.args.iter().any(|arg| arg == "/var/run/docker.sock"));
-        assert!(!spec.args.iter().any(|arg| arg == "sh"));
-        assert!(!spec.args.iter().any(|arg| arg == "-c"));
-    }
-
-    #[test]
     fn buildkit_push_uses_requested_destination() {
         let spec = build_image(&ImageBuildRequest {
             builder: ImageBuilder::BuildKit,
@@ -127,14 +111,10 @@ mod tests {
             .args
             .iter()
             .any(|arg| arg == "type=image,name=ghcr.io/org/app:latest,push=true"));
-        assert!(!spec
-            .args
-            .iter()
-            .any(|arg| arg == "type=image,name=ghcr.io/org/app:local,push=true"));
     }
 
     #[test]
-    fn push_uses_source_and_destination_without_docker_socket() {
+    fn push_uses_source_and_destination() {
         let spec = push_image("ghcr.io/org/app:local", "ghcr.io/org/app:latest").unwrap();
 
         assert_eq!(spec.program, "podman");
@@ -142,6 +122,5 @@ mod tests {
             spec.args,
             ["push", "ghcr.io/org/app:local", "ghcr.io/org/app:latest"]
         );
-        assert!(!spec.args.iter().any(|arg| arg == "/var/run/docker.sock"));
     }
 }

@@ -17,10 +17,6 @@ impl ProcessSpec {
     }
 }
 
-pub fn run(mut command: Command) -> std::io::Result<ExitStatus> {
-    command.status()
-}
-
 #[derive(Debug)]
 pub enum RunOutcome {
     Exited(ExitStatus),

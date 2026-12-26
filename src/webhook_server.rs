@@ -13,10 +13,10 @@ const MAX_WEBHOOK_HEADER_BYTES: usize = 16 * 1024;
 const MAX_WEBHOOK_BODY_BYTES: usize = 1024 * 1024;
 const MAX_WEBHOOK_CONNECTIONS: usize = 128;
 
-pub fn serve_webhooks<J: From<JobRequest> + Send + 'static>(
+pub fn serve_webhooks(
     listen_addr: &str,
     webhook_secret: Vec<u8>,
-    sender: Sender<J>,
+    sender: Sender<JobRequest>,
 ) -> Result<(), std::io::Error> {
     let listener = TcpListener::bind(listen_addr)?;
     tracing::info!(%listen_addr, "runlet webhook listener started");
@@ -45,10 +45,10 @@ pub fn serve_webhooks<J: From<JobRequest> + Send + 'static>(
     Ok(())
 }
 
-fn handle_connection<J: From<JobRequest>>(
+fn handle_connection(
     mut stream: TcpStream,
     webhook_secret: &[u8],
-    sender: &Sender<J>,
+    sender: &Sender<JobRequest>,
 ) -> Result<(), std::io::Error> {
     let request = HttpRequest::read(&mut stream)?;
     let response = handle_webhook_request(webhook_secret, sender, request);
@@ -56,9 +56,9 @@ fn handle_connection<J: From<JobRequest>>(
     Ok(())
 }
 
-fn handle_webhook_request<J: From<JobRequest>>(
+fn handle_webhook_request(
     webhook_secret: &[u8],
-    sender: &Sender<J>,
+    sender: &Sender<JobRequest>,
     request: HttpRequest,
 ) -> HttpResponse {
     if request.method != "POST" || request.path != "/webhook" {
@@ -75,7 +75,7 @@ fn handle_webhook_request<J: From<JobRequest>>(
         return HttpResponse::new(400, "missing event");
     };
     match parse_event(event, &request.body) {
-        Ok(Some(job)) => match sender.send(J::from(job)) {
+        Ok(Some(job)) => match sender.send(job) {
             Ok(()) => HttpResponse::new(202, "queued"),
             Err(_) => HttpResponse::new(503, "job queue unavailable"),
         },

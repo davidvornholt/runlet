@@ -32,11 +32,8 @@ pub fn podman_run(runtime: &RuntimeConfig, job: &PodmanJobSpec) -> ProcessSpec {
         .unwrap_or(&runtime.default_memory)
         .clone();
     let network = match job.network {
-        NetworkPolicy::Strict | NetworkPolicy::Restricted => {
-            "slirp4netns:allow_host_loopback=false"
-        }
+        NetworkPolicy::Strict => "slirp4netns:allow_host_loopback=false",
         NetworkPolicy::Normal => "slirp4netns",
-        NetworkPolicy::Offline => "none",
     };
 
     let mut podman_args: Vec<OsString> = vec![
